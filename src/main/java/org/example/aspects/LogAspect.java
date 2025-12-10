@@ -23,7 +23,7 @@ public class LogAspect {
 
         logger.info("Method is: " + methodName + " and the parameters of the method are: " + Arrays.asList(arguments));
 
-        Object returnedByMethod = joinPoint.proceed();
+        Object returnedByMethod = joinPoint.proceed();          //proceed() trebuie sa returneze un obiect, de aceea schimbam si semnatura metodei
 
         logger.info("Method executed and returned " + returnedByMethod);
 

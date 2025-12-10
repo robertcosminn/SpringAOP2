@@ -22,7 +22,7 @@ public class Main {
         var service = context.getBean(CommentService.class);
         //service.publishComment(comment);
 
-        String value = service.publishComment(comment);
+        String value = service.publishComment(comment); //pentru a afisa mesajul din CommentService la final, pe langa acel return care vine automat din apelarea metodei
         logger.info(value);
 
     }

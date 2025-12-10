@@ -5,7 +5,12 @@ import org.example.model.Comment;
 import org.example.services.CommentService;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
+import java.util.logging.Logger;
+
 public class Main {
+
+    private static Logger logger = Logger.getLogger(Main.class.getName());
+
     public static void main(String[] args) {
 
         var context = new AnnotationConfigApplicationContext(ProjectConfiguration.class);
@@ -15,6 +20,10 @@ public class Main {
         comment.setText("Full House");
 
         var service = context.getBean(CommentService.class);
-        service.publishComment(comment);
+        //service.publishComment(comment);
+
+        String value = service.publishComment(comment);
+        logger.info(value);
+
     }
 }

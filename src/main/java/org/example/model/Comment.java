@@ -20,4 +20,8 @@ public class Comment {
     public String getText() {
         return text;
     }
+
+    public String toString(){
+        return ("The author is: " + getAuthor() + " and the text is: " + getText());
+    }
 }

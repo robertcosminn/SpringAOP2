@@ -6,6 +6,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.example.services.CommentService;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
 import java.util.logging.Logger;
 
 @Aspect
@@ -15,10 +16,19 @@ public class LogAspect {
     private Logger logger = Logger.getLogger(LogAspect.class.getName());
 
     @Around("execution(* org.example.services.*.*(..))")
-    public void log(ProceedingJoinPoint joinPoint) throws Throwable{
-        logger.info("Method will be executed...");
-        joinPoint.proceed();
-        logger.info("Method was executed successfully");
+    public Object log(ProceedingJoinPoint joinPoint) throws Throwable{
+
+        String methodName = joinPoint.getSignature().getName();
+        Object[] arguments = joinPoint.getArgs();
+
+        logger.info("Method is: " + methodName + " and the parameters of the method are: " + Arrays.asList(arguments));
+
+        Object returnedByMethod = joinPoint.proceed();
+
+        logger.info("Method executed and returned " + returnedByMethod);
+
+        return returnedByMethod;
+
     }
 
 }
